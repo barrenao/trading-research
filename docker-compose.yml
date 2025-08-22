@@ -1,0 +1,14 @@
+services:
+   jupyter:
+    build: .
+    container_name: jupyter
+    ports: ["8888:8888"]
+    env_file: [.env]
+    environment:
+      JUPYTER_ENABLE_LAB: "yes"
+      CHOWN_HOME: "yes"
+      CHOWN_HOME_OPTS: "-R"
+    volumes:
+      - ./work:/home/jovyan/work
+      - ./data:/home/jovyan/data
+    restart: unless-stopped
